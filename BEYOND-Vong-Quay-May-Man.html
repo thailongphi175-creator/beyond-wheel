@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEYOND - Vòng Quay May Mắn</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#003c8f,#00a8ff);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+color:white;
+}
+.container{text-align:center;padding:20px}
+h1{margin-bottom:10px}
+#wheel{
+width:320px;height:320px;border-radius:50%;
+border:8px solid #fff;
+margin:auto;
+position:relative;
+transition:transform 5s cubic-bezier(.17,.67,.12,.99);
+background:conic-gradient(
+#ffd700 0deg 144deg,
+#ffffff 144deg 234deg,
+#90ee90 234deg 288deg,
+#ffb6c1 288deg 324deg,
+#ffa500 324deg 342deg,
+#87ceeb 342deg 352.8deg,
+#ff6347 352.8deg 360deg
+);
+}
+.pointer{
+width:0;height:0;
+border-left:20px solid transparent;
+border-right:20px solid transparent;
+border-top:40px solid #fff;
+margin:auto;
+}
+button{
+margin-top:20px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+.result{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+background:rgba(255,255,255,.15);
+padding:15px;
+border-radius:10px;
+}
+.small{font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎁 BEYOND</h1>
+<p>Vòng Quay May Mắn - 100% Có Quà</p>
+<div class="pointer"></div>
+<div id="wheel"></div>
+<button onclick="spin()">QUAY NGAY</button>
+<div id="result" class="result" style="display:none"></div>
+</div>
+
+<script>
+const prizes=[
+{name:"Free Upsize M → L",weight:40},
+{name:"Topping miễn phí",weight:25},
+{name:"Giảm 10% hóa đơn",weight:15},
+{name:"Voucher 15% lần sau",weight:10},
+{name:"Mua 2 tặng 1 topping",weight:5},
+{name:"Miễn phí 1 trà sữa bất kỳ",weight:3},
+{name:"Mua 1 tặng 1",weight:2}
+];
+
+let spinning=false;
+
+function weightedPrize(){
+let total=prizes.reduce((a,b)=>a+b.weight,0);
+let r=Math.random()*total;
+for(let p of prizes){
+if(r<p.weight) return p.name;
+r-=p.weight;
+}
+return prizes[0].name;
+}
+
+function code(){
+return "BYD-"+Math.random().toString(36).substring(2,7).toUpperCase();
+}
+
+function spin(){
+if(spinning) return;
+spinning=true;
+
+const prize=weightedPrize();
+const wheel=document.getElementById("wheel");
+const extra=3600+Math.floor(Math.random()*360);
+wheel.style.transform=`rotate(${extra}deg)`;
+
+setTimeout(()=>{
+document.getElementById("result").style.display="block";
+document.getElementById("result").innerHTML=
+`🎉 Bạn nhận được:<br><b>${prize}</b><br><br>Mã nhận quà:<br><b>${code()}</b>`;
+spinning=false;
+},5000);
+}
+</script>
+</body>
+</html>
